@@ -25,10 +25,13 @@ const graphqlResourceGuard = (strapi: any, config: GuardConfig) => ({
 
         const { userId, findField } = authResult;
 
+        const isV5 = !!strapi.documents;
+        const ifField = isV5 ? "documentId" : "id";
+
         if (!args.id) {
           args.filters = {
             ...args.filters,
-            [findField]: { id: { $eq: userId } },
+            [findField]: { [ifField]: { $eq: userId } },
           };
 
           return await next(parent, args, context, info);
@@ -42,7 +45,7 @@ const graphqlResourceGuard = (strapi: any, config: GuardConfig) => ({
         const hasAccess = await strapi.entityService.findMany(entityUid, {
           filters: {
             id: args.id,
-            [findField]: { id: { $eq: userId } },
+            [findField]: { [ifField]: { $eq: userId } },
           },
         });
 
