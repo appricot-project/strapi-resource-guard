@@ -51,7 +51,7 @@ File: src/index.js
 ```javascript
 "use strict";
 
-const graphqlResourceGuard = require("graphql-resource-guard");
+const graphqlResourceGuard = require("strapi-resource-guard");
 const NodeCache = require("node-cache");
 
 // Initialize cache (TTL 10 minutes)
