@@ -1,13 +1,14 @@
 {
   "name": "graphql-resource-guard",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "webpack && tsc --emitDeclarationOnly"
+    "build": "webpack && tsc --emitDeclarationOnly",
+    "prepare": "npm run build"
   },
   "keywords": [
     "strapi",

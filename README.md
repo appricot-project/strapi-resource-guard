@@ -95,7 +95,9 @@ const config = {
 module.exports = {
   register({ strapi }) {
     const extensionService = strapi.service("plugin::graphql.extension");
+    // v4
     extensionService.use(graphqlResourceGuard.default(strapi, config));
+    // for v5  extensionService.use(graphqlResourceGuard(strapi, config));
   },
   bootstrap() {},
 };

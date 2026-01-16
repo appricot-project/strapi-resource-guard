@@ -9,11 +9,11 @@ const graphqlResourceGuard = (strapi: any, config: GuardConfig) => ({
       const singleKey = `Query.${entity}`;
 
       const customMiddleware = async (
-        next: any,
-        parent: any,
-        args: any,
+        next: (...args: any) => Promise<any>,
+        parent: unknown,
+        args: { filters: any; id: string | number },
         context: any,
-        info: any
+        info: { fieldName: string }
       ) => {
         const authResult: AuthResult | null = await config.validate(
           context.koaContext

@@ -5,5 +5,11 @@ export interface AuthResult {
 
 export interface GuardConfig {
   protectedResources: string[];
-  validate: (koaContext: any) => Promise<AuthResult | null>;
+  validate: (koaContext: StrapiKoaContext) => Promise<AuthResult | null>;
+}
+
+export interface StrapiKoaContext {
+  request: {
+    get: (text: string) => string;
+  };
 }
