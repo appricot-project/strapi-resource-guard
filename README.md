@@ -9,6 +9,23 @@
 **Identity Agnostic:** Allows you to extract user data from any sources (JWT, external APIs, sessions) via `getUserData`.
 **Deep filtering:** Supports complex relationships (nested relationships) when verifying ownership of a resource.
 
+## Installation
+
+Since the package isn't published in the npm registry, it should be installed directly from GitHub.
+For proper operation (with TypeScript support and compiled code), use the `main-dist` branch:
+
+```bash
+npm install https://github.com/appricot-project/strapi-resource-guard#main-dist
+```
+
+in `package.json`
+
+```JSON
+"dependencies": {
+  "graphql-resource-guard": "https://github.com/appricot-project/strapi-resource-guard#main-dist",
+}
+```
+
 ## Configuration
 
 The plugin uses the following types for configuration:
